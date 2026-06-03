@@ -1,16 +1,90 @@
 # SQL Tutor App (Powered by Phi-3)
 
-This is a sample work from Dr. Peng, who is passionate about expanding data, ML, AI and software skills. LLM has become a crucial skill for data scientist, and this work applies LLM for data scientists - SQL practising app - which is to help SQL new learners to practice their learnings.
+A local Gradio app for practicing SQL with a GGUF model loaded through
+`llama-cpp-python`. The app runs offline once the model file is available on
+disk.
 
-A lightweight, offline-capable SQL tutor powered by a quantized local LLM. Built with Gradio + llama-cpp-python, powered by Phi-3, this tutoring app helps new students learning and practice SQL. The preliminary interface is below:
 ![SQL Tutor Interface](images/Interface_initial.png)
 
-## Developed Systematically
+## Project Structure
 
-To be fully reproductible and compatible, Dr. Peng designed following strategies:
-- Using Docker to containize the app for other collaborating developers
-- Applying Azure APP for deployment
+```text
+app.py                    # Thin runtime entrypoint
+src/sql_tutor/            # Application package
+tests/                    # Unit tests
+docs/architecture.md      # Runtime and module architecture
+```
 
-## Future Planning (coming soon)
+## Local Setup
 
-RAG is crucial for intelligent systems tuning. An RAG-related database will be designed and incorporated to enhance the students' practicing on specific SQL questions (e.g., subqueries, CTE).
+Create and activate a virtual environment, then install dependencies:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+## Model File
+
+Place the local GGUF model at:
+
+```text
+models/Phi-3-Mini-4K-Instruct_Q6_K.gguf
+```
+
+The model file is intentionally ignored by Git and Docker context rules. The
+app will create the `models` directory if needed, but it will not download a
+model.
+
+## Run the App
+
+```powershell
+python app.py
+```
+
+By default, the app launches on:
+
+```text
+http://0.0.0.0:7861
+```
+
+## Environment Variables
+
+| Name | Default | Description |
+| --- | --- | --- |
+| `MODEL_PATH` | `models/Phi-3-Mini-4K-Instruct_Q6_K.gguf` | Path to the local GGUF model. |
+| `N_CTX` | `2048` | Context window passed to llama-cpp-python. |
+| `MAX_TOKENS` | `512` | Maximum generated tokens per response. |
+| `SERVER_NAME` | `0.0.0.0` | Gradio server bind address. |
+| `SERVER_PORT` | `7861` | Gradio server port. |
+| `VERBOSE_MODEL_LOGS` | `false` | Enables verbose llama-cpp-python logs when true. |
+
+## Run Tests
+
+Tests do not require the GGUF model and do not initialize `llama-cpp-python`.
+
+```powershell
+python -m pytest
+```
+
+## Docker
+
+Build the image:
+
+```powershell
+docker build -t sql-tutor-app .
+```
+
+Run the container with the model directory mounted:
+
+```powershell
+docker run --rm -p 7861:7861 -v ${PWD}\models:/app/models sql-tutor-app
+```
+
+The container still starts the app with:
+
+```text
+python app.py
+```
