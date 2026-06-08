@@ -52,7 +52,5 @@ class Settings:
             max_tokens=_get_int(source, "MAX_TOKENS", DEFAULT_MAX_TOKENS),
             server_name=_get_str(source, "SERVER_NAME", DEFAULT_SERVER_NAME),
             server_port=_get_int(source, "SERVER_PORT", DEFAULT_SERVER_PORT),
-            verbose_model_logs=_get_bool(
-                source, "VERBOSE_MODEL_LOGS", DEFAULT_VERBOSE_MODEL_LOGS
-            ),
+            verbose_model_logs=_get_bool(source, "VERBOSE_MODEL_LOGS", DEFAULT_VERBOSE_MODEL_LOGS),
         )

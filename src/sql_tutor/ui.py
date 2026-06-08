@@ -13,8 +13,7 @@ def fill_from_dropdown(choice: str):
 def build_ui(tutor: SqlTutor) -> gr.Blocks:
     with gr.Blocks() as demo:
         gr.Markdown(
-            "# SQL Tutor (Powered by Phi-3 Mini)\n"
-            "Learn SQL by asking questions or using examples."
+            "# SQL Tutor (Powered by Phi-3 Mini)\nLearn SQL by asking questions or using examples."
         )
 
         with gr.Row():

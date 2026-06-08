@@ -69,6 +69,20 @@ Tests do not require the GGUF model and do not initialize `llama-cpp-python`.
 python -m pytest
 ```
 
+## Developer Workflow
+
+Run the same quality checks locally that run in GitHub Actions:
+
+```powershell
+python -m pytest
+python -m ruff check .
+python -m ruff format .
+python -m ruff format --check .
+```
+
+GitHub Actions runs tests, Ruff linting, and Ruff formatting checks on pushes
+and pull requests.
+
 ## Docker
 
 Build the image:
